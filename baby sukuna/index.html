@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi primera página web detallada</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="#" class="brand">Anime y ficcion</a>
+        <div class="menu-btn"></div>
+        <div class="navigation">
+            <div class="navigation-items">
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Explorer</a>
+                <a href="https://www.pinterest.com/shilohmeni/shadow-slave-art">Gallery</a>
+                <a href="#">Contact</a>      
+            </div>
+        </div>
+    </header>
+
+    <section class="home">
+        <video class="video-slide active" src="Gokuuuuu.mp4" autoplay muted loop></video>
+        <video class="video-slide" src="one piece.mp4" autoplay muted loop></video>
+        <video class="video-slide" src="Shadow & Light, Mahoraga vs. Dabura.mp4" autoplay muted loop></video>  
+        <video class="video-slide" src="gilgamesh.mp4" autoplay muted loop></video>
+        <video class="video-slide" src="Sunny.mp4" autoplay muted loop></video>                  
+        
+        <div class="content active">
+            <h1>Dragon ball<br><span>Es genial</span></h1>
+            <p>Viva goku , y vegeta </p>   
+            <a href="#">Lea mas</a>
+        </div>
+        <div class="content">
+            <h1>One piece<br><span>Ace es pendenjo</span></h1>
+            <p>Su muerte jodio a luffy y se convirtio en una dona xd por impulsivo xd</p>   
+            <a href="#">Lea mas</a>
+        </div>
+        <div class="content">
+            <h1>Yo leyendo lobotomia kaisen<br><span>Fan del manga jujutsiano</span></h1>
+            <p>A diferencia de medio fandom ,se leyo todo y opina que gege es el novio de sukuna</p>   
+            <a href="#">lea mas</a>
+        </div>
+        <div class="content">
+            <h1>Ya no se ocurre nada  <br><span> Fate </span></h1>
+            <p>Lo que comenzo como una eroge  se convirtio en una gran franquicia quien lo diria.</p>   
+            <a href="#">lea mas</a>
+        </div>
+        <div class="content">
+            <h1>Sunny es la cabra <br><span>Sunny es superior a song jinwoo</span></h1>
+            <p>Lo malo es que es un idiota pero tiene mejor desarrollo</p>   
+            <a href="#">lea mas</a>
+        </div>
+
+        <div class="media-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+
+        <div class="slider-navigation">
+            <div class="nav-btn active"></div>
+            <div class="nav-btn"></div>
+            <div class="nav-btn"></div>
+            <div class="nav-btn"></div>
+            <div class="nav-btn"></div>
+        </div>
+    </section>
+
+    <script type="text/javascript">
+        // JavaScript para menú responsive
+        const menuBtn = document.querySelector(".menu-btn");
+        const navigation = document.querySelector(".navigation");
+
+        menuBtn.addEventListener("click", () => {
+            menuBtn.classList.toggle("active");
+            navigation.classList.toggle("active");        
+        }); 
+
+        // JavaScript para slider de videos
+        const btns = document.querySelectorAll(".nav-btn");
+        const slides = document.querySelectorAll(".video-slide");
+        const contents = document.querySelectorAll(".content");
+
+        var sliderNav = function(manual){
+            btns.forEach((btn) => btn.classList.remove("active"));
+            slides.forEach((slide) => slide.classList.remove("active"));
+            contents.forEach((content) => content.classList.remove("active"));
+
+            btns[manual].classList.add("active");
+            slides[manual].classList.add("active");
+            contents[manual].classList.add("active");
+        }
+
+        btns.forEach((btn, i) => {
+            btn.addEventListener("click", () => {
+                sliderNav(i);
+            });
+        });
+    </script>
+</body>
+</html>
+
